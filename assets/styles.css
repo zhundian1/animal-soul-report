@@ -2109,3 +2109,199 @@ dialog[open] .dialog-card { animation: dialogIn 0.32s var(--ease) both; }
   .cover-oracle { width: 28mm; height: 28mm; }
   .cover-emoji { font-size: 22mm; }
 }
+
+/* ============================================================
+   P0 · 嘴替 / 关键选择回放 / 合盘 / 海报样式切换
+   ============================================================ */
+
+.mouthpiece {
+  margin-top: 14px;
+  padding: 11px 13px;
+  border: 1.3px solid var(--ink);
+  border-radius: 13px;
+  background: var(--ink);
+  color: #fff6e9;
+  box-shadow: 3px 3px 0 var(--type-accent);
+  font-family: var(--serif);
+  font-size: 12.5px;
+  line-height: 1.75;
+  letter-spacing: 0.02em;
+}
+.mouthpiece b {
+  margin-right: 6px;
+  color: #ffd27d;
+  font-family: var(--font);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.why-me {
+  margin-top: 22px;
+  padding: 15px 14px 12px;
+  background: var(--card);
+  border: 1.4px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: 3px 3px 0 rgba(34, 29, 23, 0.1);
+}
+.why-me-head { display: flex; flex-direction: column; gap: 4px; }
+.why-me-kicker { color: #8d8174; font-family: var(--display); font-size: 6.5px; letter-spacing: 0.14em; }
+.why-me-title { margin: 0; font-size: 13.5px; font-weight: 900; letter-spacing: -0.02em; }
+.why-me-title b { color: var(--type-accent); }
+.why-me-list { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; }
+.why-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 10px;
+  background: rgba(34, 29, 23, 0.04);
+  border: 1px solid rgba(34, 29, 23, 0.1);
+  border-radius: 11px;
+}
+.why-q { font-size: 8px; font-weight: 850; color: #8b8073; white-space: nowrap; }
+.why-answer { font-size: 11px; line-height: 1.5; color: #4b4238; }
+.why-gain { font-size: 8.5px; font-weight: 900; color: var(--type-accent); white-space: nowrap; }
+
+/* duo */
+.duo-section {
+  margin-top: 36px;
+  padding: 17px 15px 14px;
+  background: var(--card);
+  border: 1.4px solid var(--ink);
+  border-radius: 20px;
+  box-shadow: 3px 3px 0 rgba(34, 29, 23, 0.1);
+}
+.duo-head .section-kicker { margin-bottom: 6px; }
+.duo-title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.duo-title-row h2 { margin: 0; font-family: var(--display); font-size: 19px; letter-spacing: -0.03em; }
+.duo-score { font-family: var(--display); font-size: 25px; color: var(--type-accent); letter-spacing: -0.02em; white-space: nowrap; }
+.duo-combo { margin: 5px 0 0; color: #5c5348; font-size: 12px; font-weight: 850; }
+.duo-cards { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.duo-card { padding: 10px 12px; border: 1.2px solid var(--ink); border-radius: 13px; box-shadow: 2px 2px 0 rgba(34, 29, 23, 0.75); }
+.duo-card b { font-size: 8.5px; letter-spacing: 0.1em; color: #6f6559; }
+.duo-card p { margin: 4px 0 0; font-size: 11px; line-height: 1.7; color: #4b4238; }
+.duo-spark { background: #e3f3ea; }
+.duo-friction { background: #ffe4d8; }
+.duo-tip { background: #fff1c9; }
+.duo-actions { display: flex; justify-content: center; gap: 16px; margin-top: 12px; }
+
+/* duo dialog */
+.duo-picker { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 13px; }
+.duo-pick {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 9px 4px 7px;
+  border: 1.2px solid rgba(34, 29, 23, 0.3);
+  border-radius: 11px;
+  background: #fff;
+  font-size: 9.5px;
+  font-weight: 750;
+  color: #5c5348;
+  transition: background 0.15s, box-shadow 0.15s;
+}
+.duo-pick .e { font-size: 19px; line-height: 1; }
+.duo-pick:hover { border-color: var(--ink); }
+.duo-pick.is-active { background: var(--yellow); border-color: var(--ink); box-shadow: 2px 2px 0 var(--ink); color: var(--ink); }
+
+/* poster style switch */
+.poster-switch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 5px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(34, 29, 23, 0.14);
+  border-radius: 999px;
+}
+.poster-switch > span { padding: 0 7px; color: #7b7062; font-size: 9px; font-weight: 750; }
+.poster-switch button {
+  flex: 1;
+  min-height: 30px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: #6f6559;
+  font-size: 9.5px;
+  font-weight: 850;
+  transition: background 0.15s, color 0.15s;
+}
+.poster-switch button.is-active { background: var(--ink); color: #fff; }
+
+@media print {
+  .duo-actions, .poster-switch { display: none !important; }
+  .why-me, .duo-section { break-inside: avoid; }
+  .mouthpiece { box-shadow: none; }
+}
+
+/* ============================================================
+   P1 · 章节折叠 / 八型图鉴
+   ============================================================ */
+
+.chapter-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px -20px 0;
+  padding: 8px 20px;
+  border-bottom: 1px solid rgba(34, 29, 23, 0.06);
+  background: rgba(255, 248, 239, 0.75);
+}
+.chapter-controls > span { flex: 1; color: #8d8174; font-size: 8.5px; }
+.chapter-controls button {
+  border: 1px solid rgba(34, 29, 23, 0.2);
+  border-radius: 999px;
+  background: #fff;
+  padding: 5px 9px;
+  font-size: 8.5px;
+  font-weight: 750;
+  color: #6f6559;
+}
+.chapter-controls button:hover { border-color: var(--ink); color: var(--ink); }
+.chapter-header { cursor: pointer; user-select: none; }
+.chapter-toggle {
+  flex: 0 0 auto;
+  margin-left: auto;
+  border: 1px solid rgba(34, 29, 23, 0.25);
+  border-radius: 999px;
+  background: #fff;
+  padding: 4px 9px;
+  font-size: 8.5px;
+  font-weight: 800;
+  color: #6f6559;
+}
+.chapter-toggle:hover { background: var(--yellow); border-color: var(--ink); color: var(--ink); }
+.chapter-body { margin-top: 0; }
+
+.beastiary-cta { margin-top: 13px; text-align: center; }
+.beastiary-cta .btn-ghost { max-width: 260px; }
+.beastiary-cta p { margin: 8px 0 0; color: #94897c; font-size: 9px; }
+
+.beastiary-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 14px;
+}
+.beast-card {
+  padding: 11px 10px;
+  border: 1.2px solid rgba(34, 29, 23, 0.45);
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 2px 2px 0 rgba(34, 29, 23, 0.6);
+}
+.beast-emoji { font-size: 22px; line-height: 1; }
+.beast-card h3 { margin: 6px 0 0; font-size: 11.5px; font-weight: 850; }
+.beast-tagline { margin: 3px 0 0; color: #6f6559; font-size: 8.5px; font-weight: 700; }
+.beast-mouthpiece { margin: 5px 0 0; color: #4b4238; font-family: var(--serif); font-size: 9.5px; line-height: 1.6; }
+
+@media (max-width: 359px) {
+  .beastiary-list { grid-template-columns: 1fr; }
+}
+
+@media print {
+  .chapter-controls, .chapter-toggle { display: none !important; }
+  .chapter-body { display: block !important; }
+}

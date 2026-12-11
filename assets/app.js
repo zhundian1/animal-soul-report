@@ -8,8 +8,23 @@
   const DATA = window.PAWLAB;
   if (!DATA) return;
 
-  const { TYPES, TYPE_ORDER, QUESTIONS, SCORE_BONUS, RADAR_AXES, META } = DATA;
-  const TOTAL = QUESTIONS.length;
+  const { TYPES, TYPE_ORDER, QUESTIONS, SCORE_BONUS, RADAR_AXES, META, DUO_PAIRS } = DATA;
+  const TOTAL = 16;
+  const ROTATION_ORDER = (() => {
+    const seq = [];
+    for (let i = 0; i < 8; i += 1) seq.push(i);
+    for (let i = 16; i < 24; i += 1) seq.push(i);
+    for (let i = 8; i < 16; i += 1) seq.push(i);
+    return seq;
+  })();
+
+  function pickQuestions(offset) {
+    const list = [];
+    for (let i = 0; i < TOTAL; i += 1) {
+      list.push(QUESTIONS[ROTATION_ORDER[(Number(offset) + i + 24) % 24]]);
+    }
+    return list;
+  }
   const KEYS = {
     progress: 'pawlab.progress.v2',
     result: 'pawlab.result.v2',
@@ -37,6 +52,8 @@
     startedAt: 0,
     result: null,
     isShared: false,
+    questions: pickQuestions(0),
+    rotation: 0,
     nickname: '',
     loadingInterval: null,
     loadingTimers: [],
@@ -45,6 +62,7 @@
     scrollTicking: false,
     posterCache: null,
     posterJob: null,
+    duo: { taId: null },
     lastFocused: null
   };
 
@@ -143,6 +161,7 @@
       answers,
       index,
       answeredCount,
+      rotation: Number(data.rotation) || 0,
       startedAt: Number(data.startedAt) || Date.now()
     };
   }
@@ -155,6 +174,7 @@
       startedAt: state.startedAt || Date.now(),
       updatedAt: Date.now()
     };
+    data.rotation = state.rotation;
     writeJSON(KEYS.progress, data);
   }
 
@@ -169,7 +189,9 @@
       scores: result.scores,
       completedAt: result.completedAt,
       durationMs: result.durationMs,
-      reportNo: result.reportNo
+      reportNo: result.reportNo,
+      answers: Array.isArray(result.answers) ? result.answers : null,
+      rotation: Number(result.rotation) || 0
     });
   }
 
@@ -178,11 +200,18 @@
     if (!data || data.v !== 2 || !TYPES[data.typeId] || !data.scores) return null;
     const scores = normalizeScores(data.scores);
     if (!scores) return null;
+    const answers = Array.isArray(data.answers) && data.answers.length === TOTAL
+      ? data.answers.map((value) => (Number.isInteger(value) && value >= 0 && value < 4 ? value : null))
+      : null;
+    state.rotation = Number(data.rotation) || 0;
+    state.questions = pickQuestions(state.rotation);
+    AVAIL = null;
     return buildResult(scores, {
       typeId: data.typeId,
       completedAt: Number(data.completedAt) || Date.now(),
       durationMs: Number(data.durationMs) || 0,
-      isShared: false
+      isShared: false,
+      answers
     });
   }
 
@@ -214,7 +243,7 @@
 
     answers.forEach((optionIndex, questionIndex) => {
       if (!Number.isInteger(optionIndex)) return;
-      const option = QUESTIONS[questionIndex]?.options[optionIndex];
+      const option = state.questions[questionIndex]?.options[optionIndex];
       if (!option) return;
       Object.entries(option.scores).forEach(([id, value]) => {
         if (!(id in scores)) return;
@@ -239,11 +268,38 @@
     return `PAW-${String(date.getFullYear()).slice(-2)}-${code}`;
   }
 
+  let AVAIL = null;
+
+  function buildAvailability() {
+    const avail = {};
+    TYPE_ORDER.forEach((id) => { avail[id] = 0; });
+    state.questions.forEach((question) => {
+      question.options.forEach((option) => {
+        Object.entries(option.scores).forEach(([id, value]) => {
+          avail[id] = (avail[id] || 0) + value;
+        });
+      });
+    });
+    return avail;
+  }
+
+  function fitScores(scores) {
+    if (!AVAIL) AVAIL = buildAvailability();
+    const fits = {};
+    TYPE_ORDER.forEach((id) => {
+      // 伪计数平滑，避免题量较少的人格因方差更大而更容易胜出
+      fits[id] = ((Number(scores[id]) || 0) + 4) / (Math.max(1, AVAIL[id] || 1) + 16);
+    });
+    return fits;
+  }
+
   function buildSpectrum(scores, topId) {
-    const maxScore = Math.max(...TYPE_ORDER.map((id) => Number(scores[id]) || 0), 1);
+    const fits = fitScores(scores);
+    const maxFit = Math.max(...Object.values(fits), 1e-9);
     const rows = TYPE_ORDER.map((id) => {
       const raw = Number(scores[id]) || 0;
-      const ratio = raw / maxScore;
+      const fit = fits[id] || 0;
+      const ratio = fit / maxFit;
       let pct = Math.round(34 + Math.pow(ratio, 1.25) * 60);
       if (id === topId) pct = 94;
       else pct = Math.min(90, Math.max(28, pct));
@@ -260,17 +316,21 @@
   function buildResult(scores, options = {}) {
     const cleanScores = {};
     TYPE_ORDER.forEach((id) => { cleanScores[id] = Math.max(0, Math.round(Number(scores[id]) || 0)); });
-    const maxScore = Math.max(...Object.values(cleanScores));
+    const fits = fitScores(cleanScores);
+    const maxFit = Math.max(...Object.values(fits));
     let topId = options.typeId && TYPES[options.typeId] ? options.typeId : null;
-    if (!topId || cleanScores[topId] < maxScore) {
+    if (!topId || fits[topId] < maxFit - 1e-9) {
       topId = TYPE_ORDER
         .slice()
-        .sort((a, b) => cleanScores[b] - cleanScores[a] || TYPES[a].order - TYPES[b].order)[0];
+        .sort((a, b) => fits[b] - fits[a] || cleanScores[b] - cleanScores[a] || TYPES[a].order - TYPES[b].order)[0];
     }
     const type = TYPES[topId];
     const spectrum = buildSpectrum(cleanScores, topId);
     const secondary = spectrum.find((row) => row.id !== topId) || spectrum[1];
     const completedAt = Number(options.completedAt) || Date.now();
+    const answers = Array.isArray(options.answers) && options.answers.length === TOTAL
+      ? options.answers.map((value) => (Number.isInteger(value) && value >= 0 && value < 4 ? value : null))
+      : null;
     return {
       type,
       scores: cleanScores,
@@ -279,15 +339,19 @@
       completedAt,
       durationMs: Number(options.durationMs) || 0,
       isShared: !!options.isShared,
-      reportNo: makeReportNo(type, cleanScores, completedAt)
+      reportNo: makeReportNo(type, cleanScores, completedAt),
+      answers,
+      rotation: Number(options.rotation) || 0
     };
   }
 
   function computeResult(answers, startedAt) {
     const { scores, lastHit } = computeScoresFromAnswers(answers);
+    const fits = fitScores(scores);
     const topId = TYPE_ORDER
       .slice()
       .sort((a, b) => (
+        fits[b] - fits[a] ||
         scores[b] - scores[a] ||
         lastHit[b] - lastHit[a] ||
         TYPES[a].order - TYPES[b].order
@@ -296,7 +360,8 @@
       typeId: topId,
       completedAt: Date.now(),
       durationMs: startedAt ? Date.now() - startedAt : 0,
-      isShared: false
+      isShared: false,
+      answers: answers.slice()
     });
   }
 
@@ -310,6 +375,10 @@
     params.set('r', result.type.id);
     params.set('s', TYPE_ORDER.map((id) => result.scores[id]).join('.'));
     params.set('t', String(result.completedAt));
+    params.set('o', String(Number(result.rotation) || 0));
+    if (Array.isArray(result.answers) && result.answers.length === TOTAL) {
+      params.set('a', result.answers.map((value) => (value == null ? '9' : String(value))).join(''));
+    }
     return params.toString();
   }
 
@@ -347,6 +416,9 @@
       if (params.get('v') !== '2') return null;
       const typeId = params.get('r');
       if (!TYPES[typeId]) return null;
+      const rotation = Math.min(23, Math.max(0, Number(params.get('o')) || 0));
+      state.questions = pickQuestions(rotation);
+      AVAIL = null;
       const rawScores = (params.get('s') || '').split('.');
       if (rawScores.length !== TYPE_ORDER.length) return null;
       const scores = {};
@@ -359,10 +431,20 @@
       if (!Number.isFinite(completedAt) || completedAt < 946684800000 || completedAt > Date.now() + 86400000) {
         completedAt = Date.now();
       }
+      let answers = null;
+      const rawAnswers = (params.get('a') || '').split('');
+      if (rawAnswers.length === TOTAL) {
+        const parsed = rawAnswers.map((ch) => (/[0-3]/.test(ch) ? Number(ch) : null));
+        if (parsed.every((value, index) => value !== null || rawAnswers[index] === '9')) {
+          answers = parsed.map((value) => (value === null ? null : value));
+        }
+      }
       return buildResult(scores, {
         typeId,
         completedAt,
-        isShared: true
+        isShared: true,
+        answers,
+        rotation
       });
     } catch (e) {
       return null;
@@ -435,6 +517,12 @@
      ============================================================ */
 
   function beginNewTest() {
+    let counter = 0;
+    try { counter = Number(localStorage.getItem('pawlab.rotation.v2')) || 0; } catch (e) { /* ignore */ }
+    state.rotation = counter % 24;
+    try { localStorage.setItem('pawlab.rotation.v2', String(counter + 1)); } catch (e) { /* ignore */ }
+    state.questions = pickQuestions(state.rotation);
+    AVAIL = null;
     state.index = 0;
     state.answers = new Array(TOTAL).fill(null);
     state.locked = false;
@@ -452,6 +540,9 @@
   function resumeTest(progress) {
     state.index = progress.index;
     state.answers = progress.answers.slice();
+    state.rotation = Number(progress.rotation) || 0;
+    state.questions = pickQuestions(state.rotation);
+    AVAIL = null;
     state.locked = false;
     state.startedAt = progress.startedAt;
     state.result = null;
@@ -481,11 +572,11 @@
     $('#qCount').innerHTML = `${pad2(current)} <span>/ ${pad2(TOTAL)}</span>`;
     $('#progressFill').style.width = `${pct}%`;
     $('#qPercent').textContent = `${pct}% 已完成`;
-    $('#qPhase').textContent = QUESTIONS[state.index].kicker;
+    $('#qPhase').textContent = state.questions[state.index].kicker;
   }
 
   function renderQuestion() {
-    const question = QUESTIONS[state.index];
+    const question = state.questions[state.index];
     const optionsEl = $('#options');
     const quizMain = $('.quiz-main');
 
@@ -767,6 +858,15 @@
     const coverTraits = Array.isArray(type.traits) ? type.traits : type.keywords.slice(0, 3);
     $('#coverTraits').innerHTML = coverTraits.map((trait) => `<span class="trait">${escapeHTML(trait)}</span>`).join('');
     $('#keywordList').innerHTML = type.keywords.map((keyword) => `<span>${escapeHTML(keyword)}</span>`).join('');
+    const mouthpiece = $('#mouthpieceLine');
+    if (mouthpiece) {
+      if (type.mouthpiece) {
+        mouthpiece.hidden = false;
+        mouthpiece.innerHTML = `<b>🖤 你的嘴替</b> ${escapeHTML(type.mouthpiece)}`;
+      } else {
+        mouthpiece.hidden = true;
+      }
+    }
     $('#analysisBody').innerHTML = type.analysis.slice(1).map((paragraph) => `<p>${escapeHTML(paragraph)}</p>`).join('');
     $('#analysisBehind').hidden = true;
     $('#pullQuote').textContent = type.quote;
@@ -833,6 +933,8 @@
       </div>
     `).join('');
     setText('#secondaryType', secondary.name);
+    renderWhyMe(result);
+    resetDuo();
 
     showView('result');
     setResultHash(result);
@@ -855,6 +957,195 @@
         getPoster(result).catch(() => { /* 预生成失败时，保存时会再次尝试 */ });
       }
     }, 900);
+  }
+
+  function keyChoices(result) {
+    const answers = result.answers;
+    if (!Array.isArray(answers)) return [];
+    const rows = [];
+    answers.forEach((optionIndex, qi) => {
+      if (!Number.isInteger(optionIndex)) return;
+      const option = state.questions[qi]?.options[optionIndex];
+      if (!option) return;
+      const gain = option.scores[result.type.id] || 0;
+      if (gain > 0) rows.push({ qi, kicker: state.questions[qi].kicker, text: option.text, gain });
+    });
+    rows.sort((a, b) => b.gain - a.gain || a.qi - b.qi);
+    return rows.slice(0, 3);
+  }
+
+  function renderWhyMe(result) {
+    const section = $('#whyMeSection');
+    const list = $('#whyMeList');
+    const rows = keyChoices(result);
+    if (!section || !list) return;
+    if (!rows.length) {
+      section.hidden = true;
+      return;
+    }
+    $('#whyMeType').textContent = result.type.name;
+    list.innerHTML = rows.map((row) => `
+      <div class="why-item">
+        <span class="why-q">Q${row.qi + 1} · ${escapeHTML(row.kicker)}</span>
+        <span class="why-answer">“${escapeHTML(row.text)}”</span>
+        <span class="why-gain">${escapeHTML(result.type.short)} +${row.gain}</span>
+      </div>
+    `).join('');
+    section.hidden = false;
+  }
+
+  function resetDuo() {
+    state.duo = { taId: null };
+    const section = $('#duoSection');
+    if (section) section.hidden = true;
+    const input = $('#duoLinkInput');
+    if (input) input.value = '';
+  }
+
+  function duoKey(aId, bId) {
+    return TYPE_ORDER.indexOf(aId) <= TYPE_ORDER.indexOf(bId) ? `${aId}-${bId}` : `${bId}-${aId}`;
+  }
+
+  function duoScore(aId, bId) {
+    const a = TYPES[aId].order;
+    const b = TYPES[bId].order;
+    return 79 + ((a * 7 + b * 11 + a * b) % 21);
+  }
+
+  function openDuoDialog() {
+    if (!state.result) return;
+    const dialog = $('#duoDialog');
+    const picker = $('#duoPicker');
+    if (!dialog || !picker) return;
+    picker.innerHTML = TYPE_ORDER.map((id) => {
+      const t = TYPES[id];
+      const active = state.duo && state.duo.taId === id ? ' is-active' : '';
+      return `<button type="button" class="duo-pick${active}" data-id="${id}"><span class="e">${t.emoji}</span><span>${t.short}</span></button>`;
+    }).join('');
+    picker.querySelectorAll('.duo-pick').forEach((button) => {
+      button.addEventListener('click', () => {
+        picker.querySelectorAll('.duo-pick').forEach((b) => b.classList.remove('is-active'));
+        button.classList.add('is-active');
+        const input = $('#duoLinkInput');
+        if (input) input.value = '';
+      });
+    });
+    const input = $('#duoLinkInput');
+    if (input) input.value = '';
+    openDialog(dialog, picker.querySelector('.duo-pick'));
+  }
+
+  function parseTaFromLink(value) {
+    const text = String(value || '').trim();
+    if (!text) return null;
+    try {
+      const url = new URL(text);
+      const params = new URLSearchParams((url.hash || '').replace(/^#/, '') || url.search);
+      const typeId = params.get('r');
+      if (typeId && TYPES[typeId]) return typeId;
+    } catch (e) { /* not a URL */ }
+    if (TYPES[text]) return text;
+    return null;
+  }
+
+  function applyDuo() {
+    if (!state.result) return;
+    let taId = parseTaFromLink($('#duoLinkInput')?.value || '');
+    if (!taId) {
+      const active = $('#duoPicker .duo-pick.is-active');
+      if (active) taId = active.dataset.id;
+    }
+    if (!taId) {
+      toast('先选一下 TA 的动物，或粘贴结果链接');
+      return;
+    }
+    renderDuo(taId);
+    closeDialog($('#duoDialog'));
+  }
+
+  function renderDuo(taId) {
+    const me = state.result.type;
+    const ta = TYPES[taId];
+    if (!me || !ta) return;
+    state.duo = { taId };
+    const pair = DUO_PAIRS[duoKey(me.id, taId)] || {
+      name: '奇妙的组合',
+      spark: '你们的节奏各有千秋，磨合出独特的相处方式。',
+      friction: '节奏差异带来的小摩擦，需要耐心对齐。',
+      tip: '多表达，少猜测。'
+    };
+    $('#duoTitle').textContent = `${me.emoji} ${me.short} × ${ta.emoji} ${ta.short}`;
+    $('#duoScore').textContent = `${duoScore(me.id, taId)} 分`;
+    $('#duoCombo').textContent = `「${pair.name}」`;
+    $('#duoSpark').textContent = pair.spark;
+    $('#duoFriction').textContent = pair.friction;
+    $('#duoTip').textContent = pair.tip;
+    const section = $('#duoSection');
+    section.hidden = false;
+    window.setTimeout(() => {
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 250);
+  }
+
+  async function copyDuo() {
+    if (!state.result || !state.duo || !state.duo.taId) return;
+    const me = state.result.type;
+    const ta = TYPES[state.duo.taId];
+    const pair = DUO_PAIRS[duoKey(me.id, taId)] || {};
+    const url = buildShareUrl(state.result);
+    const text = `我们的动物合盘：${me.emoji} ${me.short} × ${ta.emoji} ${ta.short}「${pair.name || ''}」· ${duoScore(me.id, taId)} 分\n亮点：${pair.spark || ''}\n摩擦：${pair.friction || ''}\n心法：${pair.tip || ''}\n\n你和 TA 是什么组合？测完来合盘 👉 ${url}`;
+    const ok = await copyText(text);
+    toast(ok ? '合盘文案已复制 ✨' : '复制失败，请手动选择文本');
+  }
+
+  function setChapterCollapsed(chapter, collapsed, toggleButton) {
+    const body = chapter.querySelector('.chapter-body');
+    const toggle = toggleButton || chapter.querySelector('.chapter-toggle');
+    if (!body) return;
+    body.hidden = collapsed;
+    if (toggle) {
+      toggle.textContent = collapsed ? '展开' : '收起';
+      toggle.setAttribute('aria-expanded', String(!collapsed));
+    }
+  }
+
+  function setupChapterFold() {
+    chapters.forEach((chapter, index) => {
+      const header = chapter.querySelector('.chapter-header');
+      if (!header) return;
+      const body = document.createElement('div');
+      body.className = 'chapter-body';
+      while (header.nextElementSibling) body.appendChild(header.nextElementSibling);
+      chapter.appendChild(body);
+      const toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'chapter-toggle';
+      toggle.textContent = '收起';
+      toggle.setAttribute('aria-expanded', 'true');
+      header.appendChild(toggle);
+      const collapsed = index >= 3;
+      setChapterCollapsed(chapter, collapsed, toggle);
+      const toggleFn = (event) => {
+        if (event) event.stopPropagation();
+        setChapterCollapsed(chapter, body.hidden, toggle);
+      };
+      toggle.addEventListener('click', toggleFn);
+      header.addEventListener('click', (event) => {
+        if (event.target.closest('a, button')) return;
+        toggleFn();
+      });
+    });
+    $('#expandAllBtn').addEventListener('click', () => chapters.forEach((c) => setChapterCollapsed(c, false)));
+    $('#collapseAllBtn').addEventListener('click', () => chapters.forEach((c) => setChapterCollapsed(c, true)));
+  }
+
+  function renderBeastiary() {
+    const list = $('#beastiaryList');
+    if (!list) return;
+    list.innerHTML = TYPE_ORDER.map((id) => {
+      const t = TYPES[id];
+      return `<article class="beast-card"><span class="beast-emoji">${t.emoji}</span><h3>${escapeHTML(t.name)}</h3><p class="beast-tagline">${escapeHTML(t.tagline)}</p><p class="beast-mouthpiece">“${escapeHTML(t.mouthpiece || t.quote)}”</p></article>`;
+    }).join('');
   }
 
   function updateDocumentTitle() {
@@ -890,6 +1181,7 @@
     $('#saveCardBtn').hidden = sharing;
     $('#shareResultBtn').hidden = sharing;
     $('#copyLinkBtn').hidden = sharing;
+    $('#duoBtn').hidden = sharing;
     $('#sharedTakeTestBtn').hidden = !sharing;
     $('#restartTop').textContent = sharing ? '我也要测 →' : '再测一次 ↺';
 
@@ -945,6 +1237,7 @@
   function scrollToChapter(id) {
     const target = document.getElementById(id);
     if (!target) return;
+    setChapterCollapsed(target, false);
     const nav = $('#reportNav');
     const navHeight = nav ? nav.offsetHeight : 0;
     const y = target.getBoundingClientRect().top + window.scrollY - navHeight - 10;
@@ -957,7 +1250,8 @@
 
   function makeShareText(result, url) {
     const prefix = state.isShared ? '我朋友的动物人格是' : '我测出了';
-    return `${prefix}【${result.type.emoji} ${result.type.name} · ${result.type.tagline}】。\n“${result.type.quote}”\n\n16 道情境题，9 章灵魂图鉴。你是哪种隐藏动物？${url ? `\n👉 ${url}` : ''}\n${META.shareHashtags}`;
+    const mouthpiece = result.type.mouthpiece ? `\n🖤 ${result.type.mouthpiece}` : '';
+    return `${prefix}【${result.type.emoji} ${result.type.name} · ${result.type.tagline}】。\n“${result.type.quote}”${mouthpiece}\n\n16 道情境题，9 章灵魂图鉴。你是哪种隐藏动物？${url ? `\n👉 ${url}` : ''}\n${META.shareHashtags}`;
   }
 
   async function copyText(text) {
@@ -1212,7 +1506,7 @@
     ctx.fillStyle = '#4D4439';
     ctx.textAlign = 'center';
     setCanvasFont(ctx, 800, 17, '"Arial","PingFang SC",sans-serif');
-    ctx.fillText(`NO. ${type.no} / 06`, 891, 130);
+    ctx.fillText(`NO. ${type.no} / 08`, 891, 130);
 
     // divider + report for
     ctx.strokeStyle = 'rgba(34,29,23,.15)';
@@ -1385,7 +1679,7 @@
     ctx.beginPath(); ctx.arc(130, 1312, 7, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#8C8173';
     setCanvasFont(ctx, 600, 12, sans);
-    ctx.fillText('16 QUESTIONS  ·  6 ARCHETYPES  ·  9 CHAPTERS', 148, 1316);
+    ctx.fillText('16 QUESTIONS  ·  8 ARCHETYPES  ·  9 CHAPTERS', 148, 1316);
 
     // QR block
     if (shareUrl) {
@@ -1697,6 +1991,19 @@
 
     $('#downloadPosterBtn').addEventListener('click', downloadPoster);
     $('#sharePosterBtn').addEventListener('click', sharePoster);
+    $('#duoBtn').addEventListener('click', openDuoDialog);
+    $('#beastiaryBtn').addEventListener('click', () => {
+      openDialog($('#beastiaryDialog'), null);
+    });
+    $('#duoConfirmBtn').addEventListener('click', applyDuo);
+    $('#duoCopyBtn').addEventListener('click', copyDuo);
+    $('#duoChangeBtn').addEventListener('click', openDuoDialog);
+    $('#duoLinkInput').addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        applyDuo();
+      }
+    });
 
     $('#printBtn').addEventListener('click', () => {
       window.print();
@@ -1773,6 +2080,8 @@
   function init() {
     state.nickname = loadNickname();
     bindEvents();
+    setupChapterFold();
+    renderBeastiary();
 
     const hashResult = parseHashResult();
     if (hashResult) {

@@ -5,10 +5,10 @@
 (function () {
   'use strict';
 
-  const TYPE_ORDER = ['cat', 'dog', 'fox', 'bunny', 'panda', 'lion'];
+  const TYPE_ORDER = ['cat', 'dog', 'fox', 'bunny', 'panda', 'lion', 'deer', 'owl'];
 
   // 熊猫系与狮子系的题量略少，用固定补分把六种人格拉到同一水平线
-  const SCORE_BONUS = { panda: 1, lion: 1 };
+  const SCORE_BONUS = {};
 
   const RADAR_AXES = ['社交能量', '情感浓度', '洞察力', '行动力', '松弛感'];
 
@@ -33,6 +33,7 @@
       keywords: ['边界感', '精神独立', '慢热', '高敏锐', '反差柔软'],
       traits: ['社交节能', '外冷内热', '反差黏人'],
       quote: '不是高冷，只是我的热情需要门票。',
+      mouthpiece: '不回消息不是忙，是这段关系还不值得我营业。',
       summary: '你像一只把柔软藏在爪子底下的猫。不是不需要爱，而是只在确认安全之后，才会把肚皮翻给谁看。你的疏离是筛选，你的温柔是奖励。',
       analysis: [
         '你的世界有一套自己的节律。人群里你安静观察，不急着融入，也不轻易交出情绪。别人以为你难接近，其实你只是讨厌被不熟的人消耗；你不是没有感情，只是把热情存进了少数人的账户。',
@@ -100,6 +101,7 @@
       keywords: ['真诚', '高共情', '行动派', '忠诚', '小太阳'],
       traits: ['真诚直球', '高共情', '人群充电宝'],
       quote: '喜欢就要大声讲，藏着掖着会过期。',
+      mouthpiece: '我掏心掏肺的时候，你别跟我打太极。',
       summary: '你像一条刚晒过太阳的毛毯，谁靠近都会自动变暖。你相信喜欢就该大声讲，也总能在别人坠落之前稳稳接住。',
       analysis: [
         '你是人群里的温度来源。你笑点低、共情快，谁情绪不对，你总能第一时间察觉。你给出的关心不是漂亮话，而是“我给你点了热奶茶，到你楼下了”。',
@@ -167,6 +169,7 @@
       keywords: ['洞察', '机敏', '社交变色龙', '反套路', '精神洁癖'],
       traits: ['人间清醒', '洞察力拉满', '反套路'],
       quote: '看破不说破，是我最后的温柔。',
+      mouthpiece: '你演得挺累，我也看得挺累。',
       summary: '你进门三分钟就能读懂房间里的暗流。你不是圆滑，你是聪明且善良——看破不说破，是你能给世界最温柔的体面。',
       analysis: [
         '你的大脑像开了多线程。你能同时处理语气、微表情、潜台词和利益关系。你擅长在不同场合切换频道，和谁都能聊，但真正走进你心里的人很少。',
@@ -234,6 +237,7 @@
       keywords: ['共情', '细腻', '慢熟', '温柔有刺', '安全感'],
       traits: ['高敏感', '共情力强', '温柔有刺'],
       quote: '我很软，但我的底线很硬。',
+      mouthpiece: '我可以温柔，但不代表我傻。',
       summary: '你能听见别人话里没说出口的那半句。你的敏感不是负担，是一副能看见细小善意的雷达。',
       analysis: [
         '你是细节的收藏家。你会记得对方一句随口的喜欢，也会因为一个冷淡的表情反复回想。你对情绪的感知像高精度雷达，别人只看到表面，你已经听见了底下的潮汐。',
@@ -301,6 +305,7 @@
       keywords: ['松弛', '稳定', '反内卷', '通透', '快乐至上'],
       traits: ['松弛感', '情绪稳定', '反内卷'],
       quote: '能躺着解决的事，就别站起来。',
+      mouthpiece: '你卷你的，我先睡会儿。',
       summary: '你是这个紧绷时代里的降噪耳机。别人卷生卷死，你先把这顿饭吃好。你的松弛不是摆烂，是知道力气该花在哪。',
       analysis: [
         '你有一种让人羡慕的稳定感。突发事件面前，别人已经脑补到最坏，你还在想“先吃点东西再说”。你不是没有情绪，只是不让情绪接管方向盘。',
@@ -368,6 +373,7 @@
       keywords: ['领导力', '目标感', '护短', '行动派', '不服输'],
       traits: ['天生主角', '目标感强', '极致护短'],
       quote: '我不是想赢，我只是不喜欢输。',
+      mouthpiece: '我不是强势，是你接不住我的认真。',
       summary: '你走进房间，空气会自动为你让路。你习惯做那个定方向、扛结果的人，但没人看见你卸下盔甲时有多累。',
       analysis: [
         '你自带主角气场，目标一出现就会自动进入“我来”的模式。你讨厌拖泥带水，擅长快速做决定，也愿意为自己的选择负责。别人还没反应过来，你已经走在路上了。',
@@ -418,6 +424,141 @@
       care: ['一场大汗淋漓的运动', '和信任的人喝一杯', '完成一件小事后的休息', '一个不用做决定的下午'],
       lucky: { color: '落日金', hex: '#F2C14E', item: '一枚金属戒指', emoji: '💍', time: '日落前的黄金时刻' },
       blessing: '今天可以不用当英雄，被照顾一次也没关系。'
+    },
+    deer: {
+      id: 'deer',
+      order: 7,
+      no: '07',
+      emoji: '🦌',
+      code: 'DEER',
+      name: '鹿系人格',
+      short: '鹿系',
+      en: 'THE DEER',
+      tagline: '清醒通透的审美家',
+      accent: '#C58C5F',
+      soft: '#F5E3D3',
+      keywords: ['直觉', '审美', '慢节奏', '温柔疏离', '灵气'],
+      traits: ['高直觉', '审美在线', '温柔疏离'],
+      mouthpiece: '我不是疏远，是你的频道还没对上。',
+      quote: '我不合群，只是不想将就。',
+      summary: '你像林间独行的鹿，警觉又温柔。你看似随和，其实心里清楚自己要什么；你看似疏离，只是把热情留给对的人和对的事。',
+      analysis: [
+        '你的感知像天线，气氛、审美、语气里的细节都逃不过你。不用别人提醒，你也能察觉到一场聚会里谁是真心，谁在表演。',
+        '你不爱扎堆，也不抢话。比起说服谁，你更愿意安静地把日子过出质感。有人觉得你难懂，其实你只是不想解释。',
+        '你最大的内耗，是想太多却不说。别总等别人读懂你的沉默，重要的人和事，值得你主动一次。'
+      ],
+      radar: [45, 78, 84, 55, 82],
+      powers: [
+        { title: '审美雷达', text: '对美和质感极其敏锐，能把普通日子过得有格调。' },
+        { title: '直觉判断', text: '常常说不出理由，却总能在关键处选对。' },
+        { title: '静水流深', text: '不声张，但看得透，稳得住，是朋友眼里可靠的存在。' }
+      ],
+      shadows: [
+        { title: '过度敏感', text: '把太多细节放在心上，容易把自己想累。' },
+        { title: '沉默式疏离', text: '不舒服也不说，等对方猜，猜不到就悄悄退开。' },
+        { title: '选择困难', text: '在意的东西太多，反而难以下决定。' }
+      ],
+      social: {
+        battery: 42,
+        style: '低频深交型',
+        text: '你不是社恐，是挑人。三五个人的小聚刚刚好，人一多你就想回家。'
+      },
+      love: {
+        title: '慢节奏里的认真',
+        text: '你不动声色地观察，在细节里确认心意。你需要被懂得，而不是被追逐。'
+      },
+      work: {
+        title: '质感与直觉并重',
+        text: '你适合有审美、有空间、能按自己节奏打磨的工作，讨厌被催促和形式主义。'
+      },
+      friendship: '你不常主动联系，却记得朋友每一个喜好。你的友谊像旧木桌，安静，却一直在。',
+      conflict: '你习惯先退一步，但心里有杆秤。真的踩到底线，你会安静地离开，不再回头。',
+      match: {
+        emoji: '🦉',
+        name: '枭系人格',
+        text: '一个冷静规划，一个凭直觉带路，白天与黑夜刚好互补。'
+      },
+      rival: {
+        emoji: '🦁',
+        name: '狮子系人格',
+        text: '一个要安静，一个要全场，节奏不同频，容易互相心累。'
+      },
+      growth: [
+        { title: '把直觉说出口', text: '你的判断很值钱，别总藏在心里。' },
+        { title: '少一点自我审查', text: '不是每句话都要先在脑子里改三遍。' },
+        { title: '允许自己合群一次', text: '热闹偶尔也有好东西，去试试。' }
+      ],
+      care: ['林间散步', '手作或画画', '一杯热茶配旧电影', '把房间整理到舒服为止'],
+      lucky: { color: '燕麦棕', hex: '#C9A077', item: '一条亚麻围巾', emoji: '🍂', time: '清晨六点的安静' },
+      blessing: '今天不必合群，按你的节奏来。'
+    },
+
+    owl: {
+      id: 'owl',
+      order: 8,
+      no: '08',
+      emoji: '🦉',
+      code: 'OWL',
+      name: '枭系人格',
+      short: '枭系',
+      en: 'THE OWL',
+      tagline: '理性安静的思考者',
+      accent: '#7E8CC4',
+      soft: '#DFE4F4',
+      keywords: ['理性', '条理', '夜型人', '高标准', '慢判断'],
+      traits: ['理性缜密', '独处充电', '标准很高'],
+      mouthpiece: '你随意，但我的清单还没划完。',
+      quote: '白天可以合群，夜晚只想一个人想清楚。',
+      summary: '你像栖息在暗处的枭，安静观察，慢慢判断。你不轻易表态，一旦开口，往往一针见血。',
+      analysis: [
+        '你的脑子像一张待办清单，白天处理秩序，夜晚留给思考。别人以为你冷淡，其实你只是在把话说准之前，先让自己想清楚。',
+        '你对自己要求高，对事认真，讨厌含糊和重复劳动。你习惯用计划和复盘获得安全感，也容易把休息都排进计划里。',
+        '你需要的不是更多道理，而是偶尔允许自己出错。完美主义是你的引擎，也可以是你的牢笼。'
+      ],
+      radar: [38, 52, 92, 78, 60],
+      powers: [
+        { title: '深夜思考力', text: '晚上思路最清，很多难题都是在半夜想通的。' },
+        { title: '体系化能力', text: '能把混乱整理成流程，把复杂拆成步骤。' },
+        { title: '一针见血', text: '话不多，但总能在讨论里点中最关键的地方。' }
+      ],
+      shadows: [
+        { title: '过度复盘', text: '事情结束了，脑子还在重播，容易失眠。' },
+        { title: '完美主义', text: '标准太高，先把自己累到不行。' },
+        { title: '情感钝感', text: '太讲逻辑，容易错过别人没说出口的情绪。' }
+      ],
+      social: {
+        battery: 35,
+        style: '低频精准型',
+        text: '你不是不会社交，是不想耗在废话上。有深度的对话能聊到深夜，寒暄三分钟就想走。'
+      },
+      love: {
+        title: '慢判断，长情',
+        text: '你靠细节判断一个人，动心很慢，但认定后极稳。你需要一个能接住你深夜情绪的人。'
+      },
+      work: {
+        title: '条理即效率',
+        text: '你擅长把混乱变成流程，独立完成复杂任务。讨厌临时变卦和没有结论的会。'
+      },
+      friendship: '你朋友不多，但都经过时间筛选。你记得朋友的雷区，只是不擅长热情表达。',
+      conflict: '你不爱正面爆发，习惯用逻辑复盘。可情绪不是靠逻辑能抚平的，偶尔先抱一下，比讲道理有用。',
+      match: {
+        emoji: '🦌',
+        name: '鹿系人格',
+        text: '一个冷静规划，一个凭直觉带路，白天与黑夜刚好互补。'
+      },
+      rival: {
+        emoji: '🐶',
+        name: '犬系人格',
+        text: '一个热烈直接，一个理性安静，容易觉得彼此不在一个频道。'
+      },
+      growth: [
+        { title: '给情绪留个出口', text: '想不通的事，先说给信任的人听。' },
+        { title: '允许不完美交付', text: '完成比完美重要，先交出去。' },
+        { title: '早睡一次', text: '今晚把复盘留到明天，早点关机。' }
+      ],
+      care: ['深夜的一杯热牛奶', '把脑内清单写下来', '一场高质量深聊', '关掉所有提醒的午后'],
+      lucky: { color: '雾霭蓝', hex: '#8FA3C8', item: '一支好用的笔', emoji: '✒️', time: '夜深人静的十点半' },
+      blessing: '今晚早点睡，剩下的交给明天。'
     }
   };
 
@@ -426,9 +567,9 @@
       kicker: '社交电量',
       text: '周五下班，朋友临时喊你去一个全是陌生人的局，你会？',
       options: [
-        option('立刻答应，边化妆边在群里发语音', 'dog', 'lion'),
-        option('先问“都有谁”，评估一下再去', 'fox', 'cat'),
-        option('回一句“下次一定”，然后点了外卖', 'cat', 'panda'),
+        option('立刻答应，边化妆边在群里发语音', 'dog', 'deer'),
+        option('先问“都有谁”，评估一下再去', 'fox', 'owl'),
+        option('回一句“下次一定”，然后点了外卖', 'cat', 'cat'),
         option('纠结十分钟，最后因为怕扫兴还是去了', 'bunny', 'dog')
       ]
     },
@@ -436,18 +577,18 @@
       kicker: '群聊人格',
       text: '在朋友的群聊里，你通常是哪种存在？',
       options: [
-        option('表情包输出机，专业冷场终结者', 'dog', 'bunny'),
-        option('潜水观察员，偶尔一句话精准补刀', 'fox', 'panda'),
-        option('默默给每条消息点赞，很少发言', 'bunny', 'cat'),
-        option('随缘出现，聊天记录永远看不完', 'panda', 'fox')
+        option('表情包输出机，专业冷场终结者', 'dog', 'deer'),
+        option('潜水观察员，偶尔一句话精准补刀', 'fox', 'owl'),
+        option('默默给每条消息点赞，很少发言', 'bunny', 'fox'),
+        option('随缘出现，聊天记录永远看不完', 'panda', 'bunny')
       ]
     },
     {
       kicker: '冲突反应',
       text: '被人当众开了一个让你不舒服的玩笑，你会？',
       options: [
-        option('当场笑着怼回去，气势绝对不能输', 'lion', 'dog'),
-        option('表面笑笑，心里已经默默拉黑', 'fox', 'cat'),
+        option('当场笑着怼回去，气势绝对不能输', 'lion', 'deer'),
+        option('表面笑笑，心里已经默默拉黑', 'fox', 'owl'),
         option('当场愣住，回家路上才想起怎么回', 'bunny', 'panda'),
         option('算了，不想为这种事消耗自己', 'panda', 'lion')
       ]
@@ -456,39 +597,39 @@
       kicker: '旅行风格',
       text: '计划一次旅行时，你的状态更接近？',
       options: [
-        option('攻略精确到分钟，Excel 已就位', 'lion', 'fox'),
-        option('想去人少的地方，最好谁都不认识我', 'cat', 'bunny'),
+        option('攻略精确到分钟，Excel 已就位', 'lion', 'deer'),
+        option('想去人少的地方，最好谁都不认识我', 'cat', 'owl'),
         option('只订机酒，到了再说，随缘最快乐', 'panda', 'cat'),
-        option('负责拍照和找好吃的，气氛组组长', 'bunny', 'lion')
+        option('负责拍照和找好吃的，气氛组组长', 'bunny', 'dog')
       ]
     },
     {
       kicker: '心动时刻',
       text: '喜欢的人突然发来一句“在干嘛”，你会？',
       options: [
-        option('秒回，并顺手分享今天的晚霞', 'dog', 'bunny'),
-        option('等五分钟再回，措辞反复修改', 'cat', 'panda'),
+        option('秒回，并顺手分享今天的晚霞', 'dog', 'deer'),
+        option('等五分钟再回，措辞反复修改', 'cat', 'owl'),
         option('回“在想你”，然后看对方什么反应', 'lion', 'fox'),
-        option('回“躺着”，然后真的继续躺着', 'panda', 'dog')
+        option('回“躺着”，然后真的继续躺着', 'panda', 'bunny')
       ]
     },
     {
       kicker: '职场角色',
       text: '在一个项目组里，你最像哪个角色？',
       options: [
-        option('定方向、扛结果的队长', 'lion', 'fox'),
-        option('看穿一切但懒得说，准时下班', 'fox', 'lion'),
-        option('调节气氛、投喂全组的开心果', 'dog', 'bunny'),
-        option('把细节做到极致，但不喜欢被催', 'cat', 'panda')
+        option('定方向、扛结果的队长', 'lion', 'deer'),
+        option('看穿一切但懒得说，准时下班', 'fox', 'owl'),
+        option('调节气氛、投喂全组的开心果', 'dog', 'panda'),
+        option('把细节做到极致，但不喜欢被催', 'cat', 'lion')
       ]
     },
     {
       kicker: '回血方式',
       text: '能量耗尽的时候，你会怎么给自己充电？',
       options: [
-        option('找人吃饭聊天，越聊越回血', 'dog', 'lion'),
-        option('关掉手机，一个人待一整天', 'cat', 'panda'),
-        option('去运动或研究搞钱，用行动压过情绪', 'fox', 'lion'),
+        option('找人吃饭聊天，越聊越回血', 'dog', 'deer'),
+        option('关掉手机，一个人待一整天', 'cat', 'owl'),
+        option('去运动或研究搞钱，用行动压过情绪', 'fox', 'cat'),
         option('窝在床上看老剧，哭一场就好了', 'bunny', 'dog')
       ]
     },
@@ -496,39 +637,39 @@
       kicker: '朋友评价',
       text: '你最常从朋友嘴里听到哪句评价？',
       options: [
-        option('“你也太暖、太靠谱了吧！”', 'dog', 'bunny'),
-        option('“你看起来好乖、好温柔。”', 'bunny', 'panda'),
-        option('“你嘴上好毒，但其实人很好。”', 'fox', 'cat'),
-        option('“跟你在一起真的好放松。”', 'panda', 'dog')
+        option('“你也太暖、太靠谱了吧！”', 'dog', 'deer'),
+        option('“你看起来好乖、好温柔。”', 'bunny', 'owl'),
+        option('“你嘴上好毒，但其实人很好。”', 'fox', 'fox'),
+        option('“跟你在一起真的好放松。”', 'panda', 'bunny')
       ]
     },
     {
       kicker: '天降横财',
       text: '如果突然中了一笔不小的奖金，你会先做什么？',
       options: [
-        option('立刻请客庆祝，顺便规划下一件大事', 'lion', 'fox'),
-        option('冷静存起来，研究怎么让钱生钱', 'fox', 'lion'),
+        option('立刻请客庆祝，顺便规划下一件大事', 'lion', 'deer'),
+        option('冷静存起来，研究怎么让钱生钱', 'fox', 'owl'),
         option('给家人朋友买礼物，自己随便', 'bunny', 'panda'),
-        option('先躺平一个月，剩下的以后再说', 'panda', 'cat')
+        option('先躺平一个月，剩下的以后再说', 'panda', 'lion')
       ]
     },
     {
       kicker: '深夜模式',
       text: '深夜 emo 的时候，你更接近哪种状态？',
       options: [
-        option('想找人说话，但又怕打扰别人', 'bunny', 'cat'),
-        option('刷手机到三点，然后忘了为什么难过', 'panda', 'lion'),
-        option('复盘到天亮，第二天照常搞事业', 'lion', 'dog'),
-        option('把情绪写下来，自己慢慢消化', 'cat', 'fox')
+        option('想找人说话，但又怕打扰别人', 'bunny', 'deer'),
+        option('刷手机到三点，然后忘了为什么难过', 'panda', 'owl'),
+        option('复盘到天亮，第二天照常搞事业', 'lion', 'cat'),
+        option('把情绪写下来，自己慢慢消化', 'cat', 'dog')
       ]
     },
     {
       kicker: '被误解时',
       text: '被人误解了，你的第一反应是？',
       options: [
-        option('懒得解释，懂的人自然懂', 'cat', 'panda'),
-        option('当场说清楚，这个锅我不背', 'lion', 'dog'),
-        option('先安抚对方情绪，回头再讲道理', 'dog', 'lion'),
+        option('懒得解释，懂的人自然懂', 'cat', 'deer'),
+        option('当场说清楚，这个锅我不背', 'lion', 'owl'),
+        option('先安抚对方情绪，回头再讲道理', 'dog', 'fox'),
         option('算了，时间会证明，先去吃饭', 'panda', 'bunny')
       ]
     },
@@ -536,52 +677,133 @@
       kicker: '面对机会',
       text: '一个很棒但有点风险的机会摆在你面前，你会？',
       options: [
-        option('先拿下再说，边做边学', 'lion', 'dog'),
-        option('暗中观察，算清利弊再出手', 'fox', 'cat'),
-        option('拉上靠谱的人一起干', 'dog', 'cat'),
-        option('先问自己到底想不想要，再决定', 'cat', 'bunny')
+        option('先拿下再说，边做边学', 'lion', 'deer'),
+        option('暗中观察，算清利弊再出手', 'fox', 'owl'),
+        option('拉上靠谱的人一起干', 'dog', 'panda'),
+        option('先问自己到底想不想要，再决定', 'cat', 'lion')
       ]
     },
     {
       kicker: '独处时刻',
       text: '一个人的周末，你的房间和状态最接近？',
       options: [
-        option('点香薰、放歌，把家收拾成充电站', 'cat', 'fox'),
-        option('朋友突然来也不慌，随时欢迎', 'dog', 'bunny'),
-        option('桌上摊着三个计划，边看边想搞点新东西', 'fox', 'lion'),
-        option('窝在沙发角落，毛毯、剧和热饮齐全', 'bunny', 'cat')
+        option('点香薰、放歌，把家收拾成充电站', 'cat', 'deer'),
+        option('朋友突然来也不慌，随时欢迎', 'dog', 'owl'),
+        option('桌上摊着三个计划，边看边想搞点新东西', 'fox', 'cat'),
+        option('窝在沙发角落，毛毯、剧和热饮齐全', 'bunny', 'dog')
       ]
     },
     {
       kicker: '吵架之后',
       text: '和在乎的人吵完架，你通常会？',
       options: [
-        option('先冷静，等情绪过去再沟通', 'cat', 'panda'),
-        option('必须当下说清楚，问题不过夜', 'lion', 'dog'),
-        option('假装没事，用行动示好', 'dog', 'bunny'),
-        option('谁先找我谁赢，我继续过我的', 'panda', 'fox')
+        option('先冷静，等情绪过去再沟通', 'cat', 'deer'),
+        option('必须当下说清楚，问题不过夜', 'lion', 'owl'),
+        option('假装没事，用行动示好', 'dog', 'fox'),
+        option('谁先找我谁赢，我继续过我的', 'panda', 'bunny')
       ]
     },
     {
       kicker: '人生综艺',
       text: '如果人生是一档综艺，你最想拿到的角色是？',
       options: [
-        option('掌控全场的主理人 / 导演', 'lion', 'fox'),
-        option('观察全场、偶尔爆梗的军师', 'fox', 'lion'),
-        option('被大家照顾的团宠 / 治愈担当', 'bunny', 'cat'),
-        option('在角落吃瓜、随时准备下班的嘉宾', 'panda', 'bunny')
+        option('掌控全场的主理人 / 导演', 'lion', 'deer'),
+        option('观察全场、偶尔爆梗的军师', 'fox', 'owl'),
+        option('被大家照顾的团宠 / 治愈担当', 'bunny', 'panda'),
+        option('在角落吃瓜、随时准备下班的嘉宾', 'panda', 'lion')
       ]
     },
     {
       kicker: '最后一道直觉题',
       text: '凭直觉选一个你最想拥有的夜晚，作为这次测试的结尾：',
       options: [
-        option('天台吹风，谁也别来打扰', 'cat', 'fox'),
-        option('和喜欢的人散步，聊到凌晨', 'dog', 'bunny'),
-        option('城市夜游，发现一家隐藏小店', 'fox', 'panda'),
+        option('天台吹风，谁也别来打扰', 'cat', 'deer'),
+        option('和喜欢的人散步，聊到凌晨', 'dog', 'owl'),
+        option('城市夜游，发现一家隐藏小店', 'fox', 'cat'),
         option('暖灯、热可可、一部长电影', 'bunny', 'dog')
+      ],
+    },
+
+    {
+      kicker: '理想的家',
+      text: '你理想中的家，最接近哪种感觉？',
+      options: [
+        { text: '极简清爽，每样东西都有固定位置', scores: { owl: 3, fox: 1 } },
+        { text: '木色暖光，植物和旧物件慢慢长出来', scores: { deer: 3, bunny: 1 } },
+        { text: '热闹有人气，随时欢迎朋友来', scores: { dog: 3, lion: 1 } },
+        { text: '自己舒服就行，别人来了爱坐哪坐哪', scores: { cat: 3, panda: 1 } }
       ]
-    }
+    },
+    {
+      kicker: '情绪低谷',
+      text: '压力大到快崩的时候，你最想？',
+      options: [
+        { text: '逐条分析原因，写满一页纸', scores: { fox: 3, owl: 1 } },
+        { text: '窝起来看剧，等情绪自己过去', scores: { bunny: 3, panda: 1 } },
+        { text: '出门走走，让风把脑子吹空', scores: { deer: 3, cat: 1 } },
+        { text: '列一张解决清单，一步步执行', scores: { owl: 3, lion: 1 } }
+      ]
+    },
+    {
+      kicker: '周末安排',
+      text: '难得的两天假期，你更倾向？',
+      options: [
+        { text: '排满计划，见人办事两不误', scores: { lion: 3, dog: 1 } },
+        { text: '能躺则躺，醒了再说', scores: { panda: 3, bunny: 1 } },
+        { text: '逛展散步，把日子过得好看', scores: { deer: 3, fox: 1 } },
+        { text: '补觉、整理、复盘，按清单过', scores: { owl: 3, cat: 1 } }
+      ]
+    },
+    {
+      kicker: '负面评价',
+      text: '被人当面说你哪里不好，你会？',
+      options: [
+        { text: '当场解释，把话说开', scores: { dog: 3, lion: 1 } },
+        { text: '面无表情，回家慢慢消化', scores: { cat: 3, fox: 1 } },
+        { text: '表面接受，心里重新评估这个人', scores: { deer: 3, panda: 1 } },
+        { text: '记下来，逐条想哪些有道理', scores: { owl: 3, bunny: 1 } }
+      ]
+    },
+    {
+      kicker: '花钱习惯',
+      text: '你最容易为哪种东西买单？',
+      options: [
+        { text: '能提升效率的工具', scores: { owl: 3, cat: 1 } },
+        { text: '一眼心动的质感小物', scores: { deer: 3, panda: 1 } },
+        { text: '让身边人开心的礼物', scores: { bunny: 3, dog: 1 } },
+        { text: '值得长期持有的好物', scores: { fox: 3, lion: 1 } }
+      ]
+    },
+    {
+      kicker: 'deadline 前夜',
+      text: '大 deadline 前两天，你通常在？',
+      options: [
+        { text: '早就按计划完成，最后润色', scores: { lion: 3, fox: 1 } },
+        { text: '前松后紧，最后一晚冲刺', scores: { panda: 3, cat: 1 } },
+        { text: '拆成小块，稳稳推进', scores: { owl: 3, dog: 1 } },
+        { text: '先做最重要的一件，其余随缘', scores: { deer: 3, bunny: 1 } }
+      ]
+    },
+    {
+      kicker: '独处仪式',
+      text: '一个人的晚上，你会？',
+      options: [
+        { text: '点香薰听歌，安静待着', scores: { cat: 3, bunny: 1 } },
+        { text: '研究一个小爱好，越弄越上头', scores: { fox: 3, lion: 1 } },
+        { text: '翻开书或手账，写写停停', scores: { owl: 3, panda: 1 } },
+        { text: '发呆放空，什么也不安排', scores: { deer: 3, dog: 1 } }
+      ]
+    },
+    {
+      kicker: '想要的人生',
+      text: '如果人生是一部电影，你希望自己的结局是？',
+      options: [
+        { text: '被人记住的温暖角色', scores: { dog: 3, lion: 1 } },
+        { text: '安静圆满的日常', scores: { bunny: 3, cat: 1 } },
+        { text: '看清真相，活得通透', scores: { owl: 3, fox: 1 } },
+        { text: '自由自在，去想去的地方', scores: { deer: 3, panda: 1 } }
+      ]
+    },
   ];
 
   const META = {
@@ -594,5 +816,46 @@
     shareHashtags: '#动物人格测试 #性格测试 #PAWLAB #自我探索'
   };
 
-  window.PAWLAB = { TYPES, TYPE_ORDER, QUESTIONS, SCORE_BONUS, RADAR_AXES, META };
+
+  const DUO_PAIRS = {
+    'cat-cat': { name: '照镜子', spark: '最懂彼此的边界，不需要多解释。', friction: '都等对方先开口，容易冷场到底。', tip: '每周认真聊一次近况，别全靠默契。' },
+    'cat-dog': { name: '慢热与直球', spark: '一个愿意先开口，一个会把话听到底。', friction: '一个想立刻要答案，一个需要缓一缓。', tip: '把“在干嘛”翻译成“我想你了”。' },
+    'cat-fox': { name: '两只观察家', spark: '都看得透场子，聊天像下棋，越聊越有。', friction: '谁都不先交底，容易变成猜谜游戏。', tip: '每周轮流先说一句真话。' },
+    'cat-bunny': { name: '安静同盟', spark: '不用说话，待在一起就舒服。', friction: '都爱把情绪收着，容易一起沉默到底。', tip: '把“没事”换成具体的小事。' },
+    'cat-panda': { name: '互不打扰式亲密', spark: '各忙各的，想起对方才联系，反而轻松。', friction: '一个要空间，一个太随缘，容易慢慢变淡。', tip: '约个固定日子见一面。' },
+    'cat-lion': { name: '高冷与主角', spark: '一个负责酷，一个负责发光。', friction: '都想要主导，谁也不肯先低头。', tip: '吵之前先各退一步，再开口。' },
+    'dog-dog': { name: '两个小太阳', spark: '热情翻倍，走到哪都像开了暖气。', friction: '都太在意对方情绪，容易互相累。', tip: '允许对方偶尔不说话。' },
+    'dog-fox': { name: '真心对聪明', spark: '一个给温度，一个给出路。', friction: '直球遇上留白，容易互相着急。', tip: '别让对方猜，需要什么直接说。' },
+    'dog-bunny': { name: '双向奔赴', spark: '都愿意为对方多做一点，甜而不腻。', friction: '都太照顾感受，反而把自己累着。', tip: '轮流当被照顾的那一个。' },
+    'dog-panda': { name: '热闹与躺平', spark: '一个带节奏，一个稳稳接住。', friction: '一个想出门，一个只想躺着。', tip: '每周一场局，配一场宅。' },
+    'dog-lion': { name: '双倍热量', spark: '都护短，一起出场能把场子点着。', friction: '都急性子，小事也能吵起来。', tip: '气头上先各自闭嘴半小时。' },
+    'fox-fox': { name: '双面镜', spark: '默契得像共脑，一个眼神就懂。', friction: '都藏底牌，谁也不服谁。', tip: '每季度来一次摊牌夜。' },
+    'fox-bunny': { name: '聪明与柔软', spark: '一个出主意，一个稳情绪。', friction: '一个想太深，一个太敏感，都容易多想。', tip: '把脑补的话拿出来对一下。' },
+    'fox-panda': { name: '军师与闲云', spark: '一个负责拆局，一个劝他别太累。', friction: '一个总觉得另一个不上心。', tip: '重要的事提前三天说。' },
+    'fox-lion': { name: '双智对决', spark: '棋逢对手，互相欣赏也互相较劲。', friction: '都想当最后拍板的人。', tip: '分好各自说了算的领域。' },
+    'bunny-bunny': { name: '双份柔软', spark: '最会互相接住情绪，很少说重话。', friction: '都怕麻烦对方，反而变得生分。', tip: '敢让对方为你跑一趟。' },
+    'bunny-panda': { name: '温柔的角落', spark: '节奏都慢，刚好合拍。', friction: '都爱拖着不决定，小事也拖。', tip: '小事轮流拍板，别都“随便”。' },
+    'bunny-lion': { name: '盾与光', spark: '一个护着，一个暖着，彼此完整。', friction: '一个总想挡风，一个怕被管着。', tip: '说需要，比“为你好”更管用。' },
+    'panda-panda': { name: '双倍躺平', spark: '舒服得像找到了同类。', friction: '事情容易一直拖着没人办。', tip: '立一个共同的每周小目标。' },
+    'panda-lion': { name: '松弛与冲刺', spark: '一个拉满，一个劝他喘口气。', friction: '节奏差太大，容易互相看不惯。', tip: '约好冲刺日与休息日。' },
+    'lion-lion': { name: '双王相遇', spark: '强强联手，所向披靡。', friction: '谁听谁的，永远是个问题。', tip: '大事商量，小事轮流定。' },
+    'deer-deer': { name: '双份清浅', spark: '都懂彼此的安静，不用找话。', friction: '都等着对方先开口，容易淡。', tip: '每月一次认真长谈。' },
+    'deer-owl': { name: '黄昏与深夜', spark: '一个凭直觉，一个靠条理，互相补台。', friction: '一个随性，一个守时。', tip: '约时间时先对表。' },
+    'cat-deer': { name: '两只独行侠', spark: '都爱清静，节奏合拍。', friction: '都懒得多说，误会难澄清。', tip: '有想法就直说，别等对方猜。' },
+    'dog-deer': { name: '热烈与疏淡', spark: '一个负责热场，一个负责留白。', friction: '一个追得紧，一个想缓缓。', tip: '追的人放慢，退的人开口。' },
+    'fox-deer': { name: '玲珑对灵秀', spark: '一个懂人心，一个有灵气。', friction: '一个爱推演，一个信直觉。', tip: '决定前先各自说一次真话。' },
+    'bunny-deer': { name: '温柔的同类', spark: '都细腻，都顾念对方。', friction: '都怕伤人，反而憋出距离。', tip: '难过时直接说“陪我”。' },
+    'panda-deer': { name: '闲云野鹤', spark: '节奏慢得刚刚好。', friction: '事情都往后拖。', tip: '立一个每周小目标。' },
+    'lion-deer': { name: '灯塔与林鹿', spark: '一个向前，一个提醒他看看风景。', friction: '一个要快，一个要慢。', tip: '大事给方向，小事给空间。' },
+    'owl-owl': { name: '两台夜机', spark: '深夜思维同频，聊起来停不下。', friction: '都太理性，情绪没地方放。', tip: '每周留一晚只谈感受。' },
+    'cat-owl': { name: '深夜邻居', spark: '各想各的，互不打扰。', friction: '都冷，热不起来。', tip: '主动分享一件小事。' },
+    'dog-owl': { name: '暖流与冰山', spark: '一个暖场，一个兜底。', friction: '热情撞上理性，容易互相失望。', tip: '理性的人先说感受，热情的人先听道理。' },
+    'fox-owl': { name: '双脑玩家', spark: '都是分析型，合作效率奇高。', friction: '都坚持自己是对的。', tip: '轮流当最后的拍板人。' },
+    'bunny-owl': { name: '软甲与蓝图', spark: '一个照顾感受，一个负责规划。', friction: '一个怕冷场，一个不爱说话。', tip: '每天至少一次认真闲聊。' },
+    'panda-owl': { name: '躺平与夜航', spark: '一个松，一个稳。', friction: '一个嫌太赶，一个嫌太慢。', tip: '把计划拆小，一次只推一步。' },
+    'lion-owl': { name: '将帅之合', spark: '一个冲，一个算，配合漂亮。', friction: '一个要立刻，一个要先想。', tip: '行动前留十分钟给思考。' },
+  };
+
+
+  window.PAWLAB = { TYPES, TYPE_ORDER, QUESTIONS, SCORE_BONUS, RADAR_AXES, META, DUO_PAIRS };
 })();

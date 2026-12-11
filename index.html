@@ -76,7 +76,7 @@
           </div>
         </div>
         <div class="deck-meters">
-          <span>6 种灵魂原型</span><i></i><span>9 章深度解析</span><i></i><span>1 张专属卡片</span>
+          <span>8 种灵魂原型</span><i></i><span>9 章深度解析</span><i></i><span>1 张专属卡片</span>
         </div>
         <div class="deck-bottom"><span>🔒 你的答案只在本地计算</span><b>测完揭晓 →</b></div>
       </div>
@@ -86,7 +86,7 @@
       <div class="avatar-stack" aria-hidden="true">
         <span class="avatar avatar-1">🐱</span><span class="avatar avatar-2">🐶</span><span class="avatar avatar-3">🦊</span><span class="avatar avatar-4">🐰</span>
       </div>
-      <div class="proof-copy"><span><strong>6 种</strong> 动物灵魂原型 · <strong>9 章</strong> 深度报告</span><span class="proof-note">✦ 本地计算 · 无追踪 · 可随时删除</span></div>
+      <div class="proof-copy"><span><strong>8 种</strong> 动物灵魂原型 · <strong>9 章</strong> 深度报告</span><span class="proof-note">✦ 本地计算 · 无追踪 · 可随时删除</span></div>
     </div>
 
     <div class="cover-actions">
@@ -102,13 +102,13 @@
     <div class="ticker" aria-hidden="true">
       <div class="ticker-track">
         <span>✦ <b>16 道情境题</b> · 从社交到心动，读懂你的第一反应</span>
-        <span>✦ <b>6 种灵魂原型</b> · 没有更好的动物，只有更真实的活法</span>
+        <span>✦ <b>8 种灵魂原型</b> · 没有更好的动物，只有更真实的活法</span>
         <span>✦ <b>9 章深度报告</b> · 从高光天赋到隐藏阴影</span>
         <span>✦ <b>专属人格卡片</b> · 自动附带报告二维码</span>
         <span>✦ <b>答案本地计算</b> · 不上传，不追踪</span>
         <span>✦ <b>可随时返回</b> · 每一题都能改答案</span>
         <span>✦ <b>16 道情境题</b> · 从社交到心动，读懂你的第一反应</span>
-        <span>✦ <b>6 种灵魂原型</b> · 没有更好的动物，只有更真实的活法</span>
+        <span>✦ <b>8 种灵魂原型</b> · 没有更好的动物，只有更真实的活法</span>
         <span>✦ <b>9 章深度报告</b> · 从高光天赋到隐藏阴影</span>
         <span>✦ <b>专属人格卡片</b> · 自动附带报告二维码</span>
         <span>✦ <b>答案本地计算</b> · 不上传，不追踪</span>
@@ -131,8 +131,8 @@
         <article class="feature-card feature-yellow">
           <span class="feature-no">02</span>
           <span class="feature-icon">🧭</span>
-          <h3>6 种灵魂原型</h3>
-          <p>猫、犬、狐、兔、熊猫、狮子。没有更好的动物，只有更真实的活法。</p>
+          <h3>8 种灵魂原型</h3>
+          <p>猫、犬、狐、兔、熊猫、狮子、鹿、枭。没有更好的动物，只有更真实的活法。</p>
         </article>
         <article class="feature-card feature-mint">
           <span class="feature-no">03</span>
@@ -329,6 +329,15 @@
       <h2 class="intro-heading">先说你最想听的。</h2>
       <p class="intro-summary" id="summaryText"></p>
       <div class="keyword-list" id="keywordList"></div>
+      <p class="mouthpiece" id="mouthpieceLine" hidden></p>
+    </section>
+
+    <section class="why-me" id="whyMeSection" hidden>
+      <div class="why-me-head">
+        <span class="why-me-kicker">YOUR 3 KEY CHOICES</span>
+        <h2 class="why-me-title">为什么你会测出「<b id="whyMeType">猫系人格</b>」</h2>
+      </div>
+      <div class="why-me-list" id="whyMeList"></div>
     </section>
 
     <nav class="report-nav" id="reportNav" aria-label="报告章节">
@@ -342,6 +351,12 @@
       <button type="button" data-scroll="chapter-energy">08 能量</button>
       <button type="button" data-scroll="chapter-spectrum">09 光谱</button>
     </nav>
+
+    <div class="chapter-controls">
+      <span>阅读模式 · 前 3 章默认展开</span>
+      <button type="button" id="expandAllBtn">全部展开</button>
+      <button type="button" id="collapseAllBtn">收起全部</button>
+    </div>
 
     <div class="report-body">
       <!-- 01 -->
@@ -508,6 +523,27 @@
         <p class="chapter-lede">每个人都是混合体，只是有些动物叫声更大一点。</p>
         <div class="spectrum-panel" id="spectrumList"></div>
         <p class="spectrum-note">指数代表你与该动物原型的契合程度，不是人群占比。你的隐藏副人格，是 <b id="secondaryType">熊猫系</b>。</p>
+        <div class="beastiary-cta">
+          <button class="btn btn-ghost" id="beastiaryBtn" type="button">🕮 解锁全部动物图鉴</button>
+          <p>八种人格都在这里，看看你身边藏着谁。</p>
+        </div>
+      </section>
+
+      <section class="duo-section" id="duoSection" hidden>
+        <div class="duo-head">
+          <p class="section-kicker">TWO ANIMALS · ONE REPORT</p>
+          <div class="duo-title-row"><h2 id="duoTitle">你们的动物合盘</h2><span class="duo-score" id="duoScore"></span></div>
+        </div>
+        <p class="duo-combo" id="duoCombo"></p>
+        <div class="duo-cards">
+          <article class="duo-card duo-spark"><b>相处亮点</b><p id="duoSpark"></p></article>
+          <article class="duo-card duo-friction"><b>潜在摩擦</b><p id="duoFriction"></p></article>
+          <article class="duo-card duo-tip"><b>相处心法</b><p id="duoTip"></p></article>
+        </div>
+        <div class="duo-actions">
+          <button class="text-link" id="duoCopyBtn" type="button">复制合盘文案</button>
+          <button class="text-link" id="duoChangeBtn" type="button">换一个 TA</button>
+        </div>
       </section>
 
       <section class="report-share">
@@ -519,6 +555,7 @@
           <button class="btn btn-primary" id="saveCardBtn" type="button"><span class="btn-label">生成人格卡片</span><span class="btn-arrow">↓</span></button>
           <button class="btn btn-ghost" id="shareResultBtn" type="button">分享完整报告</button>
           <button class="text-link" id="copyLinkBtn" type="button">只复制报告链接</button>
+          <button class="btn btn-ghost" id="duoBtn" type="button">🫶 和 TA 的动物合盘</button>
           <button class="btn btn-primary" id="sharedTakeTestBtn" type="button" hidden><span class="btn-label">测测我的隐藏动物</span><span class="btn-arrow">→</span></button>
         </div>
         <p class="share-fineprint">海报为 1080×1440 高清 PNG，自动附报告二维码。</p>
@@ -557,6 +594,36 @@
       <button class="btn btn-primary" id="saveNameBtn" type="button">保存署名</button>
     </div>
     <p class="dialog-fineprint">最多 12 个字符 · 不会上传服务器</p>
+  </div>
+</dialog>
+
+<!-- 合盘弹窗 -->
+<dialog class="modal-dialog duo-dialog" id="duoDialog" aria-labelledby="duoDialogTitle">
+  <div class="dialog-card">
+    <button class="dialog-close" type="button" data-close-dialog aria-label="关闭">×</button>
+    <span class="dialog-icon">🫶</span>
+    <p class="dialog-kicker">SOUL CHEMISTRY</p>
+    <h2 id="duoDialogTitle">和 TA 的动物合盘</h2>
+    <p class="dialog-copy">选一下 TA 测出的动物，或者粘贴 TA 的结果链接。</p>
+    <div class="duo-picker" id="duoPicker" role="group" aria-label="选择对方的动物人格"></div>
+    <label class="field-label" for="duoLinkInput">或粘贴 TA 的结果链接</label>
+    <input id="duoLinkInput" class="text-input" type="text" placeholder="https://…" enterkeyhint="done">
+    <div class="dialog-actions">
+      <button class="btn btn-primary" id="duoConfirmBtn" type="button">生成合盘</button>
+    </div>
+    <p class="dialog-fineprint">合盘同样只在本机计算，不会上传</p>
+  </div>
+</dialog>
+
+<!-- 图鉴弹窗 -->
+<dialog class="modal-dialog beastiary-dialog" id="beastiaryDialog" aria-labelledby="beastiaryDialogTitle">
+  <div class="dialog-card">
+    <button class="dialog-close" type="button" data-close-dialog aria-label="关闭">×</button>
+    <span class="dialog-icon">🕮</span>
+    <p class="dialog-kicker">ALL EIGHT ANIMALS</p>
+    <h2 id="beastiaryDialogTitle">八种动物图鉴</h2>
+    <p class="dialog-copy">每种人格都值得被看懂。想要其中一种的完整报告，再测一次就好。</p>
+    <div class="beastiary-list" id="beastiaryList"></div>
   </div>
 </dialog>
 
