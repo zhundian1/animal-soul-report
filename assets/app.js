@@ -1127,7 +1127,7 @@
       setChapterCollapsed(chapter, collapsed, toggle);
       const toggleFn = (event) => {
         if (event) event.stopPropagation();
-        setChapterCollapsed(chapter, body.hidden, toggle);
+        setChapterCollapsed(chapter, !body.hidden, toggle);
       };
       toggle.addEventListener('click', toggleFn);
       header.addEventListener('click', (event) => {
